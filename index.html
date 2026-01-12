@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Convite Vigília</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #0b1f08, #2e4f13, #001f3f, #d2061a);
+      background-size: 600% 600%;
+      animation: backgroundShift 12s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .container {
+      margin-top: 40px;
+      width: 100%;
+      max-width: 480px;
+      padding: 20px;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .logo img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      margin: 0 auto 20px;
+      display: block;
+      animation: slideDown 2s ease-in-out;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 6vw, 28px);
+      font-weight: 800;
+      margin-bottom: 20px;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    .text {
+      font-size: clamp(14px, 4vw, 15px);
+      line-height: 1.6;
+      margin-bottom: 30px;
+      animation: fadeInUp 2.5s ease-in-out;
+    }
+
+    .highlight {
+      background-color: #f5b400;
+      color: #0b1f08;
+      padding: 22px 10px;
+      font-weight: 800;
+      font-size: clamp(20px, 6vw, 26px);
+      border-radius: 12px;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    .address {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .footer-text {
+      margin: 30px 0;
+      font-size: clamp(13px, 4vw, 14px);
+      animation: fadeInUp 3s ease-in-out;
+    }
+
+    .heart img {
+      width: 40px;
+      margin: 0 auto;
+      display: block;
+      animation: bounce 2s infinite;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .buttons a {
+      background-color: #F2AB13;
+      color: #001f3f;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+      animation: pulse 4s infinite ease-in-out;
+    }
+
+    .buttons a:hover {
+      transform: scale(1.05);
+      background-color: #d2061a;
+      color: #fff;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes backgroundShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px 10px;
+        margin-top: 20px;
+      }
+
+      .highlight {
+        font-size: 20px;
+        padding: 18px 8px;
+      }
+
+      .logo img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        margin: 0 auto 0px;
+        display: block;
+        animation: slideDown 2s ease-in-out;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="images/logo.svg" alt="Logo Vigília do IDE">
+    </div>
+
+    <div class="section-title">CONVITE ESPECIAL</div>
+
+    <div class="text">
+      Com muita alegria, convidamos você para um momento especial em nossas vidas.
+      Seremos apresentadas como colaboradoras da igreja, assumindo com responsabilidade
+      o chamado que Deus nos confiou.
+    </div>
+
+    <div class="highlight">
+      ESPECIALMENTE 8H
+      <div class="address">
+        RUA MARECHAL DEODORO, 512 – CENTRO ARAÇATUBA
+      </div>
+    </div>
+
+    <div class="footer-text">
+      A sua presença é muito importante para nós nesse dia tão marcante e fará toda a diferença.
+    </div>
+
+    <div class="heart">
+      <img src="images/coracao.png" alt="Coração">
+    </div>
+
+    <div class="buttons">
+      <a href="https://wa.me/5518974002670?text=Confirmo%20minha%20presen%C3%A7a" target="_blank" onclick="soltarConfete()">Confirmar Presença</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=RUA+MARECHAL+DEODORO,+512,+ARACATUBA" target="_blank">Como Chegar</a>
+    </div>
+  </div>
+
+  <script>
+    function soltarConfete() {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#d2061a', '#001f3f', '#ffffff']
+      });
+    }
+
+    window.onload = function() {
+      function loopConfetti() {
+        confetti({
+          particleCount: 8,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#d2061a', '#001f3f', '#ffffff']
+        });
+        confetti({
+          particleCount: 8,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#d2061a', '#001f3f', '#ffffff']
+        });
+        setTimeout(loopConfetti, 1000);
+      }
+      loopConfetti();
+
+      const audio = new Audio('https://cdn.pixabay.com/audio/2022/03/22/audio_c42a0f5cf0.mp3');
+      audio.volume = 0.4;
+      audio.play();
+    };
+  </script>
+</body>
+</html>
